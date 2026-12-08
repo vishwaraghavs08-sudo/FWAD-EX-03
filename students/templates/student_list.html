@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Management System - Read</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 32px 20px;
+    }
+    .card {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+      overflow: hidden;
+    }
+    .topbar {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .topbar h1 { font-size: 1.4rem; }
+    .topbar p { color: #94a3b8; font-size: 0.9rem; margin-top: 2px; }
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      border: none;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-add { background: #22c55e; color: #ffffff; }
+    .btn-edit { background: #f59e0b; color: #ffffff; padding: 6px 12px; font-size: 0.84rem; }
+    .btn-del { background: #ef4444; color: #ffffff; padding: 6px 12px; font-size: 0.84rem; }
+    .content { padding: 22px 24px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .toolbar h2 { font-size: 1.1rem; color: #1e293b; }
+    .search-form { display: flex; gap: 8px; }
+    .search-form input {
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 0.9rem;
+    }
+    .search-form button {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 7px;
+      padding: 8px 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .alert {
+      margin-bottom: 16px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #166534;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+    }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    th {
+      background: #f8fafc;
+      color: #475569;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tr:hover td { background: #f8fafc; }
+    .actions { display: flex; gap: 8px; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <header class="topbar">
+      <div>
+        <h1>Student Management System</h1>
+        <p>Django CRUD Application (Create, Read, Update, Delete)</p>
+      </div>
+      <a class="btn btn-add" href="{% url 'add_student' %}">+ Add Student</a>
+    </header>
+
+    <div class="content">
+      {% if messages %}
+        {% for message in messages %}
+          <div class="alert">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+
+      <div class="toolbar">
+        <h2>Student Records ({{ students|length }})</h2>
+        <form class="search-form" method="get">
+          <input type="text" name="q" value="{{ query }}" placeholder="Search name, reg no., dept..." />
+          <button type="submit">Search</button>
+        </form>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Register No.</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Email</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for student in students %}
+            <tr>
+              <td>{{ student.register_number }}</td>
+              <td>{{ student.name }}</td>
+              <td>{{ student.department }}</td>
+              <td>{{ student.email }}</td>
+              <td class="actions">
+                <a class="btn btn-edit" href="{% url 'update_student' student.id %}">Update</a>
+                <a class="btn btn-del" href="{% url 'delete_student' student.id %}">Delete</a>
+              </td>
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="5">No student records found.</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>

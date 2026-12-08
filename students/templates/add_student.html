@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Student - Create</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 40px 20px;
+    }
+    .card {
+      max-width: 520px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+      overflow: hidden;
+    }
+    .topbar {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 18px 24px;
+    }
+    .topbar h1 { font-size: 1.3rem; }
+    .body { padding: 24px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 0.95rem;
+    }
+    .errorlist {
+      color: #dc2626;
+      list-style: none;
+      font-size: 0.85rem;
+      margin-top: 4px;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .btn {
+      padding: 10px 18px;
+      border-radius: 7px;
+      border: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-save { background: #22c55e; color: #ffffff; }
+    .btn-cancel { background: #e2e8f0; color: #334155; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <header class="topbar">
+      <h1>Add Student</h1>
+    </header>
+    <div class="body">
+      <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+          <div class="form-group">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {{ field.errors }}
+          </div>
+        {% endfor %}
+        <div class="actions">
+          <button class="btn btn-save" type="submit">Save Student</button>
+          <a class="btn btn-cancel" href="{% url 'student_list' %}">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </main>
+</body>
+</html>
