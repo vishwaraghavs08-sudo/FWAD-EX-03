@@ -26,6 +26,51 @@ To develop a Django-based web application that performs CRUD (Create, Read, Upda
 
 **Step 10:** Run the Django development server and perform all CRUD operations through the web browser.
 
+## PROJECT STRUCTURE
+
+```text
+FWAD-EX-03/
+├── StudentProject/
+│   ├── __init__.py
+│   ├── asgi.py
+│   ├── settings.py
+│   ├── urls.py
+│   └── wsgi.py
+├── students/
+│   ├── migrations/
+│   ├── templates/
+│   │   ├── student_list.html
+│   │   ├── add_student.html
+│   │   ├── update_student.html
+│   │   └── delete_student.html
+│   ├── admin.py
+│   ├── apps.py
+│   ├── forms.py
+│   ├── models.py
+│   ├── tests.py
+│   └── views.py
+├── output/
+│   ├── read_students.png
+│   ├── create_student.png
+│   ├── update_student.png
+│   └── delete_student.png
+├── db.sqlite3
+├── manage.py
+├── requirements.txt
+└── README.md
+```
+
+## HOW TO RUN
+
+```bash
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py test
+python manage.py runserver
+```
+
+Open `http://127.0.0.1:8000/` in your browser to view, search, add, update, and delete student records.
+
 ## PROGRAM
 
 ### `students/models.py`
